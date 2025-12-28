@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateforme Ahmed Saad - Full Content</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri&display=swap');
+        .correct { background-color: #10b981 !important; border-color: #059669 !important; }
+        .wrong { background-color: #ef4444 !important; border-color: #dc2626 !important; }
+        .glass { backdrop-filter: blur(12px); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
+        body { background-color: #0f172a; color: white; overflow-x: hidden; font-family: 'Segoe UI', sans-serif; }
+        .page-transition { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .arabic-text { font-family: 'Amiri', serif; direction: rtl; color: #fbbf24; }
+        .question-card:hover { cursor: pointer; border-color: #6366f1; background: rgba(99, 102, 241, 0.05); }
+    </style>
+</head>
+<body>
+
+<section id="home" class="page-transition min-h-screen flex flex-col justify-center items-center text-center p-6">
+  <div class="max-w-4xl w-full flex flex-col items-center">
+      <h1 class="text-3xl font-bold mb-4 text-indigo-400 tracking-widest uppercase">Ahmed Saad</h1>
+      <h2 class="text-5xl md:text-7xl font-black mb-12 bg-clip-text text-transparent bg-gradient-to-b from-white to-slate-500 uppercase leading-tight">civilisation</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
+        <div onclick="showPage('pdf-page')" class="cursor-pointer glass rounded-[2rem] p-8 hover:scale-105 transition-all flex flex-col items-center justify-center">
+          <div class="text-5xl mb-4">📘</div>
+          <h3 class="text-xl font-bold">COURS PDF</h3>
+        </div>
+        <div onclick="showPage('test-center')" class="cursor-pointer glass rounded-[2rem] p-8 hover:scale-105 transition-all flex flex-col items-center justify-center">
+          <div class="text-5xl mb-4">🎯</div>
+          <h3 class="text-xl font-bold">TEST CENTER</h3>
+        </div>
+        <div onclick="showPage('mindmap-page')" class="cursor-pointer glass rounded-[2rem] p-8 hover:scale-105 transition-all flex flex-col items-center justify-center">
+          <div class="text-5xl mb-4">🧠</div>
+          <h3 class="text-xl font-bold">MIND MAP</h3>
+        </div>
+      </div>
+  </div>
+</section>
+
+<section id="pdf-page" class="hidden page-transition p-8 min-h-screen">
+  <div class="max-w-5xl mx-auto text-center">
+    <button onclick="showPage('home')" class="mb-8 text-indigo-400"><i class="fas fa-arrow-left"></i> Retour</button>
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+      <div onclick="viewFile('cours-ar.pdf')" class="glass p-10 rounded-3xl cursor-pointer">الشرح بالعربية 🇪🇬</div>
+      <div onclick="viewFile('cours-fr.pdf')" class="glass p-10 rounded-3xl cursor-pointer">Cours Français 🇫🇷</div>
+    </div>
+    <iframe id="pdfFrame" src="" class="hidden w-full h-[600px] rounded-3xl bg-white"></iframe>
+  </div>
+</section>
+
+<section id="test-center" class="hidden page-transition p-8 min-h-screen flex flex-col justify-center items-center">
+  <button onclick="showPage('home')" class="mb-12 text-indigo-400"><i class="fas fa-arrow-left"></i> Retour</button>
+  <div class="flex flex-col md:flex-row gap-8">
+    <div onclick="showPage('qcm-page')" class="glass p-16 rounded-[3rem] w-80 text-center cursor-pointer">
+      <i class="fas fa-tasks text-6xl text-indigo-400 mb-6"></i>
+      <h3 class="text-2xl font-bold">QCM</h3>
+    </div>
+    <div onclick="showPage('essay-page')" class="glass p-16 rounded-[3rem] w-80 text-center cursor-pointer">
+      <i class="fas fa-pen-nib text-6xl text-emerald-400 mb-6"></i>
+      <h3 class="text-2xl font-bold">Questions</h3>
+    </div>
+  </div>
+</section>
+
+<section id="qcm-page" class="hidden page-transition p-8 min-h-screen">
+    <div class="max-w-3xl mx-auto glass rounded-[2.5rem] p-10 relative">
+        <button onclick="showPage('test-center')" class="absolute top-6 left-6 text-slate-400"><i class="fas fa-times"></i></button>
+        <div id="qcmBody">
+            <div class="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
+                <span id="qcmProgress" class="text-indigo-400 font-bold"></span>
+                <span id="liveScore" class="bg-indigo-500/20 px-6 py-2 rounded-full font-bold text-indigo-400">Score: 0</span>
+            </div>
+            <div class="mb-6">
+                <h2 id="qcmText" class="text-2xl font-bold mb-4"></h2>
+                <p id="qcmTrans" class="hidden arabic-text text-xl bg-indigo-500/10 p-4 rounded-xl border border-indigo-500/30"></p>
+                <button onclick="toggleQcmTrans()" class="text-indigo-400 underline text-sm mt-2">ترجمة السؤال</button>
+            </div>
+            <div id="qcmOptions" class="grid gap-4"></div>
+        </div>
+        <div id="qcmResult" class="hidden text-center py-10">
+            <h2 class="text-4xl font-black mb-4 text-indigo-400">Terminé !</h2>
+            <div id="finalScoreDisplay" class="text-8xl text-emerald-400 font-black mb-10"></div>
+            <button onclick="initQcm()" class="bg-indigo-600 px-12 py-4 rounded-2xl font-bold">Recommencer</button>
+        </div>
+    </div>
+</section>
+
+<section id="essay-page" class="hidden page-transition p-8 min-h-screen">
+  <div class="max-w-4xl mx-auto glass rounded-[2.5rem] p-10 min-h-[600px] flex flex-col justify-between relative">
+    <button onclick="showPage('test-center')" class="absolute top-6 left-6 text-slate-400"><i class="fas fa-times"></i></button>
+    <div class="text-center pt-8">
+      <span id="essayProgress" class="text-emerald-400 font-bold uppercase text-sm mb-6 block"></span>
+      <div class="question-card border-2 border-dashed border-white/10 rounded-3xl p-8 mb-8 transition-all">
+        <h2 id="essayQFr" class="text-2xl font-bold leading-snug"></h2>
+        <p id="essayQAr" class="hidden arabic-text text-xl mt-6 p-4 bg-black/30 rounded-xl border border-amber-500/30"></p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 mb-10">
+        <button onclick="toggleTrans()" class="px-6 py-2 bg-amber-600/20 border border-amber-500 text-amber-500 rounded-xl">ترجمة السؤال</button>
+        <button onclick="toggleEssayAns()" class="px-6 py-2 bg-emerald-600/20 border border-emerald-500 text-emerald-500 rounded-xl">عرض الإجابة</button>
+        <button onclick="toggleAnsTrans()" class="px-6 py-2 bg-blue-600/20 border border-blue-500 text-blue-500 rounded-xl">ترجمة الإجابة</button>
+      </div>
+      <div id="essayAnsBox" class="hidden bg-emerald-500/10 border border-emerald-500/30 p-6 rounded-3xl text-emerald-100 italic text-xl">
+        <p id="essayAFr" class="mb-4"></p>
+        <p id="essayAAr" class="hidden arabic-text border-t border-emerald-500/20 pt-4"></p>
+      </div>
+    </div>
+    <div class="flex justify-between items-center mt-6">
+      <button onclick="moveEssay(-1)" class="p-4 rounded-full bg-white/5"><i class="fas fa-chevron-left text-xl"></i></button>
+      <button onclick="moveEssay(1)" class="p-4 rounded-full bg-white/5"><i class="fas fa-chevron-right text-xl"></i></button>
+    </div>
+  </div>
+</section>
+
+<section id="mindmap-page" class="hidden page-transition p-8 min-h-screen text-center">
+  <button onclick="showPage('home')" class="mb-8 text-indigo-400"><i class="fas fa-arrow-left"></i> Retour</button>
+  <div class="glass p-6 rounded-3xl max-w-5xl mx-auto">
+    <img src="mindmap.png" alt="Mind Map" class="w-full rounded-2xl shadow-2xl">
+  </div>
+</section>
+
+<script>
+// --- كافة الأسئلة الـ 150 المدمجة (QCM + V/F + Essay) ---
+
+const qcmData = [
+    // --- الأسئلة الاختيارية (QCM) - من 1 إلى 50 ---
+    {q: "1. Le XIXe siècle est caractérisé par :", t: "١. يتميز القرن التاسع عشر بـ :", a: ["La stabilité", "La simplicité", "La diversité et la complexité"], c: 2},
+    {q: "2. La République est proclamée par la Convention le :", t: "٢. أعلنت الاتفاقية الجمهورية في :", a: ["21 septembre 1792", "22 septembre 1792", "21 janvier 1793"], c: 1},
+    {q: "3. L'année 1792-1793 est appelée l'an de :", t: "٣. يسمى عام ١٧٩٢-١٧٩٣ عام الـ :", a: ["La liberté", "L'égalité", "La fraternité"], c: 1},
+    {q: "4. Les Girondins étaient des bourgeois républicains ennemis de :", t: "٤. كان الجيروندون برجوازيين جمهوريين أعداء لـ :", a: ["La monarchie", "La violence", "La religion"], c: 1},
+    {q: "5. Les Montagnards voulaient sauver la République par :", t: "٥. أراد الجبليون إنقاذ الجمهورية عن طريق :", a: ["La négociation", "Tous les moyens, même la force", "Le départ"], c: 1},
+    {q: "6. Un chef célèbre des Girondins est :", t: "٦. من القادة المشهورين للجيروندون :", a: ["Robespierre", "Vergniaud", "Marat"], c: 1},
+    {q: "7. Louis XVI a été exécuté le :", t: "٧. أُعدم لويس السادس عشر في :", a: ["21 janvier 1793", "14 juillet 1789", "27 juillet 1794"], c: 0},
+    {q: "8. La mort de Louis XVI symbolise la fin de :", t: "٨. ترمز وفاة لويس ١٦ لنهاية :", a: ["La république", "L'absolutisme", "La guerre"], c: 1},
+    {q: "9. La révolte de la Vendée a été causée par :", t: "٩. اندلعت ثورة الفاندي بسبب :", a: ["La famine", "La levée des 300 000 soldats", "Le roi"], c: 1},
+    {q: "10. Le Comité de Salut public a été créé pour :", t: "١٠. أُنشئت لجنة السلامة العامة لـ :", a: ["Organiser des fêtes", "Sauver la République", "Juger le roi"], c: 1},
+    {q: "11. Qui dirigeait le Comité de Salut public ?", t: "١١. من كان يقود لجنة السلامة العامة؟", a: ["Danton", "Robespierre", "Hoche"], c: 1},
+    {q: "12. La Terreur était un système de :", t: "١٢. كان نظام الإرهاب نظاماً لـ :", a: ["Réforme sociale", "Répression", "Commerce"], c: 1},
+    {q: "13. Danton a été exécuté parce qu'il était :", t: "١٣. أُعدم دانتون لأنه كان :", a: ["Trop cruel", "Indulgent (voulait arrêter la terreur)", "Royaliste"], c: 1},
+    {q: "14. Robespierre est tombé le 9 Thermidor, soit le :", t: "١٤. سقط روبسبير في ٩ تيرميدور، أي يوم :", a: ["21 janvier", "27 juillet 1794", "26 octobre"], c: 1},
+    {q: "15. La Terreur blanche a été menée par :", t: "١٥. قاد الإرهاب الأبيض :", a: ["Les Jacobins", "Les Royalistes", "Les Montagnards"], c: 1},
+    {q: "16. Le Directoire a succédé à :", t: "١٦. خلف نظام الدايركتوار نظام :", a: ["L'Empire", "La Convention", "La Monarchie"], c: 1},
+    {q: "17. Le pouvoir exécutif du Directoire était confié à :", t: "١٧. كانت السلطة التنفيذية في الدايركتوار موكلة لـ :", a: ["1 directeur", "3 directeurs", "5 directeurs"], c: 2},
+    {q: "18. Le Grand Livre de la Dette publique servait à :", t: "١٨. الكتاب الكبير للدين العام استخدم لـ :", a: ["Éduquer", "Organiser les dettes de l'État", "L'armée"], c: 1},
+    {q: "19. La Convention a créé le système :", t: "١٩. أنشأت الاتفاقية نظام الـ :", a: ["Féodal", "Métrique décimal", "Anglais"], c: 1},
+    {q: "20. L'école créée pour former les ingénieurs est :", t: "٢٠. المدرسة التي أُنشئت لتكوين المهندسين هي :", a: ["La Sorbonne", "L'École Polytechnique", "ENS"], c: 1},
+    {q: "21. Lazare Carnot est surnommé :", t: "٢١. لُقب لازار كارنو بـ :", a: ["L'empereur", "L'organisateur de la victoire", "Le tyran"], c: 1},
+    {q: "22. La victoire de Fleurus a eu lieu en :", t: "٢٢. وقعت معركة فلوروس في :", a: ["Belgique", "Italie", "Égypte"], c: 0},
+    {q: "23. Le traité de Bâle a donné à la France :", t: "٢٣. أعطت معاهدة بازل لفرنسا :", a: ["Londres", "La rive gauche du Rhin", "L'Italie"], c: 1},
+    {q: "24. La Constitution de l'an III voulait éviter :", t: "٢٤. أراد دستور العام الثالث تجنب :", a: ["La paix", "La dictature", "Le commerce"], c: 1},
+    {q: "25. Gracchus Babeuf prônait la République des :", t: "٢٥. نادى غراكوس بابوف بجمهورية :", a: ["Riches", "Égaux", "Rois"], c: 1},
+    {q: "26. Bonaparte a mené la campagne d'Italie en :", t: "٢٦. قاد بونابرت حملة إيطاليا عام :", a: ["1789", "1796", "1799"], c: 1},
+    {q: "27. Le traité de Campo-Formio a été signé avec :", t: "٢٧. وقعت معاهدة كامبوفورميو مع :", a: ["L'Angleterre", "L'Autriche", "L'Espagne"], c: 1},
+    {q: "28. L'expédition d'Égypte visait à menacer :", t: "٢٨. هدفت حملة مصر لتهديد :", a: ["L'Italie", "Les intérêts anglais en Inde", "La Russie"], c: 1},
+    {q: "29. La flotte française a été détruite à :", t: "٢٩. دُمر الأسطول الفرنسي في :", a: ["Alexandrie", "Aboukir", "Le Caire"], c: 1},
+    {q: "30. Bonaparte est revenu en France en :", t: "٣٠. عاد بونابرت لفرنسا في :", a: ["1798", "1799", "1804"], c: 1},
+    {q: "31. Le peuple a accueilli Bonaparte comme :", t: "٣١. استقبل الشعب بونابرت كـ :", a: ["Un ennemi", "Un sauveur", "Un étranger"], c: 1},
+    {q: "32. Le 18 Brumaire correspond à un :", t: "٣٢. ١٨ برومير يمثل :", a: ["Traité", "Coup d'État", "Bal"], c: 1},
+    {q: "33. Combien de directeurs gouvernaient sous le Directoire ?", t: "٣٣. كم مديراً كان يحكم في عهد الدايركتوار؟", a: ["3", "5", "7"], c: 1},
+    {q: "34. Quel mouvement littéraire valorise le moi ?", t: "٣٤. أي حركة أدبية تعلي من شأن الـ 'أنا'؟", a: ["Réalisme", "Romantisme", "Symbolisme"], c: 1},
+    {q: "35. La Convention a duré de :", t: "٣٥. استمرت الاتفاقية من :", a: ["1789-1792", "1792-1795", "1795-1799"], c: 1},
+    {q: "36. Quel général a pacifié la Vendée ?", t: "٣٦. من هو الجنرال الذي أهدأ منطقة الفاندي؟", a: ["Bonaparte", "Hoche", "Carnot"], c: 1},
+    {q: "37. Le système métrique a remplacé :", t: "٣٧. حل النظام المتري محل :", a: ["L'argent", "La diversité des mesures", "Les lois"], c: 1},
+    {q: "38. La seconde Restauration commence en :", t: "٣٨. بدأت فترة الإحياء الثانية عام :", a: ["1815", "1830", "1848"], c: 0},
+    {q: "39. Charles X a été remplacé par :", t: "٣٩. تم استبدال شارل العاشر بـ :", a: ["Louis XVIII", "Louis-Philippe", "Napoléon"], c: 1},
+    {q: "40. Le XIXe siècle compte combien de régimes ?", t: "٤٠. كم عدد الأنظمة في القرن ١٩؟", a: ["3", "5", "7"], c: 2},
+    {q: "41. Qui est le frère de Louis XVI ?", t: "٤١. من هو شقيق لويس ١٦؟", a: ["Louis-Philippe", "Louis XVIII", "Napoléon"], c: 1},
+    {q: "42. La Révolution de Juillet a eu lieu en :", t: "٤٢. وقعت ثورة يوليو في عام :", a: ["1815", "1830", "1848"], c: 1},
+    {q: "43. La Convention nationale était une assemblée :", t: "٤٣. كانت الاتفاقية الوطنية جمعية :", a: ["Monarchique", "Révolutionnaire", "Religieuse"], c: 1},
+    {q: "44. Marat était un chef :", t: "٤٤. كان مارا قائداً :", a: ["Girondin", "Montagnard", "Royaliste"], c: 1},
+    {q: "45. La loi des suspects a été votée pendant :", t: "٤٥. صُدر قانون المشتبه بهم خلال :", a: ["Le Directoire", "La Terreur", "L'Empire"], c: 1},
+    {q: "46. L'ENS a été créée pour former des :", t: "٤٦. أُنشئت مدرسة المعلمين العليا لتكوين :", a: ["Soldats", "Professeurs", "Prêtres"], c: 1},
+    {q: "47. L'Autriche était un ennemi :", t: "٤٧. كانت النمسا عدواً :", a: ["Intérieur", "Extérieur", "Allié"], c: 1},
+    {q: "48. Le Directoire était marqué par :", t: "٤٨. تميز الدايركتوار بـ :", a: ["La richesse", "L'instabilité", "Le calme"], c: 1},
+    {q: "49. Bonaparte est né en :", t: "٤٩. وُلد بونابرت في :", a: ["Corse", "Paris", "Égypte"], c: 0},
+    {q: "50. Le romantisme est un mouvement :", t: "٥٠. الرومانسية هي حركة :", a: ["Politique", "Littéraire", "Scientifique"], c: 1},
+
+    // --- أسئلة صح وخطأ (Vrai/Faux) - من 51 إلى 100 ---
+    {q: "51. Le XIXe siècle est simple et homogène.", t: "٥١. القرن ١٩ بسيط ومتجانس.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "52. La République a été proclamée en 1792.", t: "٥٢. أُعلنت الجمهورية عام ١٧٩٢.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "53. Les Girondins aimaient la violence de Paris.", t: "٥٣. أحب الجيروندون عنف باريس.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "54. Louis XVI a été exécuté pour trahison.", t: "٥٤. أُعدم لويس ١٦ بتهمة الخيانة.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "55. La Terreur a été dirigée par Robespierre.", t: "٥٥. قاد روبسبير عهد الإرهاب.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "56. Le Directoire comptait 3 directeurs.", t: "٥٦. ضم الدايركتوار ٣ مدراء.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "57. Le système métrique est une œuvre de la Convention.", t: "٥٧. النظام المتري من أعمال الاتفاقية.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "58. Carnot est l'organisateur de la victoire.", t: "٥٨. كارنو هو منظم النصر.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "59. Napoléon a gagné la bataille d'Aboukir sur mer.", t: "٥٩. فاز نابليون بمعركة أبي قير البحرية.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "60. Le XIXe siècle a connu 7 régimes politiques.", t: "٦٠. عرف القرن ١٩ سبعة أنظمة سياسية.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "61. Les Montagnards étaient des modérés.", t: "٦١. كان الجبليون معتدلين.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "62. La Vendée s'est révoltée contre le service militaire.", t: "٦٢. ثارت الفاندي ضد الخدمة العسكرية.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "63. Danton a été sauvé de la guillotine.", t: "٦٣. تم إنقاذ دانتون من المقصلة.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "64. Robespierre est mort en 1794.", t: "٦٤. توفي روبسبير عام ١٧٩٤.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "65. La Terreur blanche visait les Jacobins.", t: "٦٥. استهدف الإرهاب الأبيض اليعاقبة.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "66. Le Directoire était un régime très stable.", t: "٦٦. كان الدايركتوار نظاماً مستقراً جداً.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "67. L'école Polytechnique forme des ingénieurs.", t: "٦٧. مدرسة بوليتكنيك تكون المهندسين.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "68. Le traité de Bâle a été signé avec l'Espagne.", t: "٦٨. وُقعت معاهدة بازل مع إسبانيا.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "69. Gracchus Babeuf a réussi son complot.", t: "٦٩. نجح غراكوس بابوف في مؤامرته.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "70. Bonaparte a conquis l'Italie en 1796.", t: "٧٠. غزا بونابرت إيطاليا عام ١٧٩٦.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "71. L'expédition d'Égypte a duré 10 ans.", t: "٧١. استمرت حملة مصر ١٠ سنوات.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "72. Le peuple français détestait Bonaparte en 1799.", t: "٧٢. كره الشعب الفرنسي بونابرت عام ١٧٩٩.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "73. Le coup d'État de Bonaparte a eu lieu en novembre.", t: "٧٣. وقع انقلاب بونابرت في شهر نوفمبر.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "74. Louis XVIII est mort en 1824.", t: "٧٤. توفي لويس ١٨ عام ١٨٢٤.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "75. Charles X était un roi très populaire.", t: "٧٥. كان شارل العاشر ملكاً شعبياً جداً.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "76. Le romantisme préfère la raison aux sentiments.", t: "٧٦. تفضل الرومانسية العقل على المشاعر.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "77. Fleurus est une victoire française.", t: "٧٧. فلوروس هو نصر فرنسي.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "78. La Convention a créé le Grand Livre de la Dette.", t: "٧٨. أنشأت الاتفاقية الكتاب الكبير للدين.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "79. L'an de l'égalité commence avec la République.", t: "٧٩. بدأ عام المساواة مع الجمهورية.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "80. Les Girondins voulaient exécuter le roi sans procès.", t: "٨٠. أراد الجيروندون إعدام الملك دون محاكمة.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "81. Marat a été assassiné.", t: "٨١. تعرض مارا للاغتيال.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "82. Le Comité de Salut public gérait la guerre.", t: "٨٢. كانت لجنة السلامة العامة تدير الحرب.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "83. La Terreur a fait des milliers de victimes.", t: "٨٣. حصد الإرهاب آلاف الضحايا.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "84. La Constitution de l'an III a créé 2 assemblées.", t: "٨٤. أنشأ دستور العام الثالث جمعيتين.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "85. Bonaparte est devenu Premier Consul en 1799.", t: "٨٥. أصبح بونابرت قنصلاً أول عام ١٧٩٩.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "86. Le système métrique est basé على العشرة.", t: "٨٦. يعتمد النظام المتري على الرقم ١٠.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "87. L'Angleterre était l'alliée de la France.", t: "٨٧. كانت إنجلترا حليفة لفرنسا.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "88. Hoche a pacifié l'Ouest de la France.", t: "٨٨. قام هوش بتهدئة غرب فرنسا.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "89. Le Directoire a lutté ضد الملكيين واليعاقبة.", t: "٨٩. حارب الدايركتوار الملكيين واليعاقبة.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "90. Napoléon a quitté l'Égypte en secret.", t: "٩٠. غادر نابليون مصر سراً.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "91. Le XIXe siècle est le siècle des lumières.", t: "٩١. القرن ١٩ هو قرن التنوير.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "92. La Convention a duré 3 ans.", t: "٩٢. استمرت الاتفاقية ٣ سنوات.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "93. Le réalisme est un mouvement du XIXe.", t: "٩٣. الواقعية حركة من حركات القرن ١٩.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "94. Louis-Philippe est monté sur le trône en 1830.", t: "٩٤. اعتلى لويس فيليب العرش عام ١٨٣٠.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "95. La France a perdu la rive gauche du Rhin en 1795.", t: "٩٥. خسرت فرنسا الضفة اليسرى للراين عام ١٧٩٥.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "96. La loi du 22 Prairial a durci la Terreur.", t: "٩٦. أدى قانون ٢٢ بريريال لتشديد الإرهاب.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "97. Bonaparte a été envoyé en Égypte لابعاده عن باريس.", t: "٩٧. أُرسل بونابرت لمصر لإبعاده عن باريس.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "98. La seconde Restauration a duré 15 ans.", t: "٩٨. استمرت فترة الإحياء الثانية ١٥ عاماً.", a: ["Vrai ✅", "Faux"], c: 0},
+    {q: "99. Le symbolisme est un mouvement scientifique.", t: "٩٩. الرمزية هي حركة علمية.", a: ["Vrai", "Faux ✅"], c: 1},
+    {q: "100. La Convention a créé l'École Normale Supérieure.", t: "١٠٠. أنشأت الاتفاقية مدرسة المعلمين العليا.", a: ["Vrai ✅", "Faux"], c: 0}
+];
+const essayData = [
+    {q_fr: "1. Pourquoi le XIXᵉ siècle est-il considéré comme un siècle riche et divers ?", q_ar: "١. لماذا يعتبر القرن التاسع عشر قرناً ثرياً ومتنوعاً؟", a_fr: "Parce qu’il se caractérise par la complexité, la diversité politique et la multiplicité des mouvements littéraires.", a_ar: "لأنه يتميز بالتعقيد والتنوع السياسي وتعدد الحركات الأدبية."},
+    {q_fr: "2. Pourquoi ne peut-on pas résumer le XIXᵉ siècle par un seul mot ?", q_ar: "٢. لماذا لا يمكن تلخيص القرن التاسع عشر في كلمة واحدة؟", a_fr: "En raison de la richesse et de la diversité des événements politiques, sociaux et littéraires.", a_ar: "بسبب ثراء وتنوع الأحداث السياسية والاجتماعية والأدبية."},
+    {q_fr: "3. Citez trois mouvements littéraires du XIXᵉ siècle.", q_ar: "٣. اذكر ثلاث حركات أدبية في القرن التاسع عشر.", a_fr: "Le romantisme, le réalisme et le symbolisme.", a_ar: "الرومانسية، الواقعية، والرمزية."},
+    {q_fr: "4. Combien de régimes politiques la France a-t-elle connus entre 1800 et 1900 ?", q_ar: "٤. كم عدد الأنظمة السياسية التي عرفتها فرنسا بين عامي ١٨٠٠ و١٩٠٠؟", a_fr: "Sept régimes politiques (sans compter les Cent-Jours).", a_ar: "سبعة أنظمة سياسية (دون حساب فترة المائة يوم)."},
+    {q_fr: "5. Quand la Convention nationale a-t-elle proclamé la République ?", q_ar: "٥. متى أعلنت الاتفاقية الوطنية الجمهورية؟", a_fr: "Le 22 septembre 1792.", a_ar: "٢٢ سبتمبر ١٧٩٢."},
+    {q_fr: "6. Pourquoi l’année 1792-1793 est-elle appelée l’an de l’égalité ?", q_ar: "٦. لماذا سمي عام ١٧٩٢-١٧٩٣ بعام المساواة؟", a_fr: "Pour marquer le début d’une ère nouvelle après l’abolition de la monarchie.", a_ar: "للاحتفال ببداية عصر جديد بعد إلغاء الملكية."},
+    {q_fr: "7. Qui étaient les Girondins ?", q_ar: "٧. من هم الجيروندون؟", a_fr: "Des bourgeois républicains, modérés et ennemis de la violence.", a_ar: "بورجوازيون جمهوريون، معتدلون وأعداء للعنف."},
+    {q_fr: "8. Qui étaient les Montagnards ?", q_ar: "٨. من هم الجبليون؟", a_fr: "Des députés radicaux favorables à l’usage de tous les moyens pour sauver la République.", a_ar: "نواب راديكاليون مؤيدون لكل الوسائل لإنقاذ الجمهورية."},
+    {q_fr: "9. Pourquoi les Girondins s’opposaient-ils à la Commune de Paris ?", q_ar: "٩. لماذا عارض الجيروندون كومونة باريس؟", a_fr: "Parce qu’ils voulaient une République gouvernée par toute la France, pas seulement Paris.", a_ar: "لأنهم أرادوا جمهورية تُحكم من قِبل فرنسا كلها، وليس باريس فقط."},
+    {q_fr: "10. Quels étaient les chefs célèbres des Girondins ?", q_ar: "١٠. من هم أشهر قادة الجيروندون؟", a_fr: "Vergniaud et Brissot.", a_ar: "فيرنيو وبريسو."},
+    {q_fr: "11. Quels étaient les chefs célèbres des Montagnards ?", q_ar: "١١. من هم أشهر قادة الجبليين؟", a_fr: "Danton, Robespierre et Marat.", a_ar: "دانتون، روبسبير، ومارا."},
+    {q_fr: "12. De quoi Louis XVI a-t-il été accusé lors de son procès ?", q_ar: "١٢. بماذا اتهم لويس السادس عشر أثناء محاكمته؟", a_fr: "De trahison et de conspiration avec les puissances étrangères.", a_ar: "بالخيانة والتآمر مع القوى الأجنبية."},
+    {q_fr: "13. Quand Louis XVI a-t-il été exécuté ?", q_ar: "١٣. متى أُعدم لويس السادس عشر؟", a_fr: "Le 21 janvier 1793.", a_ar: "٢١ يناير ١٧٩٣."},
+    {q_fr: "14. Que symbolise la mort de Louis XVI ?", q_ar: "١٤. ماذا ترمز وفاة لويس السادس عشر؟", a_fr: "Elle symbolise la fin définitive de la monarchie absolue.", a_ar: "ترمز إلى النهاية النهائية للملكية المطلقة."},
+    {q_fr: "15. Quels dangers extérieurs menaçaient la France en 1793 ?", q_ar: "١٥. ما هي الأخطار الخارجية التي هددت فرنسا عام ١٧٩٣؟", a_fr: "Les coalitions des rois européens contre la Révolution.", a_ar: "تحالفات الملوك الأوروبيين ضد الثورة."},
+    {q_fr: "16. Quels dangers intérieurs menaçaient la France révolutionnaire ?", q_ar: "١٦. ما هي الأخطار الداخلية التي هددت فرنسا الثورية؟", a_fr: "Les révoltes royalistes et le soulèvement de la Vendée.", a_ar: "الثورات الملكية والانتفاضة في منطقة الفاندي."},
+    {q_fr: "17. Quelle est la cause principale de la révolطة de la Vendée ?", q_ar: "١٧. ما هو السبب الرئيسي لثورة الفاندي؟", a_fr: "Le refus de la levée en masse des 300 000 soldats.", a_ar: "رفض التجنيد الإجباري لـ ٣٠٠ ألف جندي."},
+    {q_fr: "18. Pourquoi le Comité de Salut public a-t-il été créé ?", q_ar: "١٨. لماذا أُنشئت لجنة السلامة العامة؟", a_fr: "Pour prendre des mesures rapides afin de sauver la République.", a_ar: "لاتخاذ إجراءات سريعة من أجل إنقاذ الجمهورية."},
+    {q_fr: "19. Qui est devenu le chef incontesté du Comité de Salut public ?", q_ar: "١٩. من أصبح القائد الفعلي للجنة السلامة العامة؟", a_fr: "Maximilien de Robespierre.", a_ar: "ماكسيميليان روبسبير."},
+    {q_fr: "20. Qu’est-ce que la période de la Terreur ?", q_ar: "٢٠. ما هي فترة عهد الإرهاب؟", a_fr: "Une période de répression sanglante contre les ennemis réels ou supposés de la Révolution.", a_ar: "فترة من القمع الدموي ضد أعداء الثورة الحقيقيين أو المفترضين."},
+    {q_fr: "21. Qui étaient les cibles de la loi des suspects ?", q_ar: "٢١. من كان المستهدف بقانون المشتبه بهم؟", a_fr: "Les nobles, les prêtres réfractaires et les anciens royalistes.", a_ar: "النبلاء، القساوسة الرافضين، والملكيين السابقين."},
+    {q_fr: "22. Pourquoi Danton a-t-il été envoyé à la guillotine ?", q_ar: "٢٢. لماذا أُرسل دانتون إلى المقصلة؟", a_fr: "Parce qu’il voulait arrêter la Terreur et se montrait indulgent.", a_ar: "لأنه أراد إيقاف الإرهاب وأظهر تساهلاً."},
+    {q_fr: "23. Quand la Terreur a-t-elle pris fin ?", q_ar: "٢٣. متى انتهى عهد الإرهاب؟", a_fr: "Le 27 juillet 1794 avec la chute de Robespierre.", a_ar: "في ٢٧ يوليو ١٧٩٤ مع سقوط روبسبير."},
+    {q_fr: "24. Qu’est-ce que la Terreur blanche ?", q_ar: "٢٤. ما هو الإرهاب الأبيض؟", a_fr: "La réaction violente des royalistes contre les anciens terroristes jacobins.", a_ar: "رد الفعل العنيف من الملكيين ضد الإرهابيين اليعاقبة السابقين."},
+    {q_fr: "25. Quand la Convention nationale a-t-elle terminé ses travaux ?", q_ar: "٢٥. متى أنهت الاتفاقية الوطنية أعمالها؟", a_fr: "Le 26 octobre 1795.", a_ar: "٢٦ أكتوبر ١٧٩٥."},
+    {q_fr: "26. Quel nouveau régime succède à la Convention ?", q_ar: "٢٦. ما هو النظام الجديد الذي خلف الاتفاقية؟", a_fr: "Le Directoire.", a_ar: "حكومة المديرية (الدايركتوار)."},
+    {q_fr: "27. Quelle œuvre administrative a organisé la dette de l’État ?", q_ar: "٢٧. ما العمل الإداري الذي نظم ديون الدولة؟", a_fr: "Le Grand Livre de la Dette publique.", a_ar: "الكتاب الكبير للدين العام."},
+    {q_fr: "28. Citez une création scientifique majeure de la Convention.", q_ar: "٢٨. اذكر ابتكاراً علمياً رئيسياً للاتفاقية.", a_fr: "La création du système métrique décimal.", a_ar: "إنشاء النظام المتري العشري."},
+    {q_fr: "29. Pourquoi l’enseignement était-il une priorité ?", q_ar: "٢٩. لماذا كان التعليم أولوية؟", a_fr: "Pour former des citoyens libres et éclairés.", a_ar: "لتكوين مواطنين أحرار ومستنيرين."},
+    {q_fr: "30. Quelle école a été créée pour former les ingénieurs ?", q_ar: "٣٠. ما هي المدرسة التي أُنشئت لتكوين المهندسين؟", a_fr: "L’École Polytechnique.", a_ar: "المدرسة المتعددة التكنولوجية (بوليتكنيك)."},
+    {q_fr: "31. Qui était surnommé l'organisateur de la victoire ?", q_ar: "٣١. من لُقب بمنظم النصر؟", a_fr: "Lazare Carnot.", a_ar: "لازار كارنو."},
+    {q_fr: "32. Quelle victoire a sauvé la France de l'invasion en 1794 ?", q_ar: "٣٢. ما النصر الذي أنقذ فرنسا من الغزو عام ١٧٩٤؟", a_fr: "La victoire de Fleurus.", a_ar: "نصر فلوروس."},
+    {q_fr: "33. Quel général a pacifié la Vendée ?", q_ar: "٣٣. من هو الجنرال الذي أهدأ منطقة الفاندي؟", a_fr: "Le général Hoche.", a_ar: "الجنرال هوش."},
+    {q_fr: "34. Quel était le but de la Constitution de l’an III ?", q_ar: "٣٤. ما هو هدف دستور العام الثالث؟", a_fr: "Éviter la dictature en séparant strictement les pouvoirs.", a_ar: "تجنب الديكتاتورية من خلال الفصل الصارم بين السلطات."},
+    {q_fr: "35. Comment le pouvoir exécutif était-il organisé sous le Directoire ?", q_ar: "٣٥. كيف تم تنظيم السلطة التنفيذية في عهد الدايركتوار؟", a_fr: "Il était confié à cinq directeurs.", a_ar: "كانت موكلة إلى خمسة مدراء."},
+    {q_fr: "36. Qui était Gracchus Babeuf ?", q_ar: "٣٦. من هو غراكوس بابوف؟", a_fr: "Un révolutionnaire qui prônait l'égalité radicale (République des Égaux).", a_ar: "ثوري نادى بالمساواة المطلقة (جمهورية المتساوين)."},
+    {q_fr: "37. Pourquoi le Directoire était-il instable ?", q_ar: "٣٧. لماذا كان الدايركتوار غير مستقر؟", a_fr: "À cause de la crise économique, de la famine et des complots politiques.", a_ar: "بسبب الأزمة الاقتصادية، المجاعة والمؤامرات السياسية."},
+    {q_fr: "38. Qui a mené la brillante campagne d'Italie en 1796 ?", q_ar: "٣٨. من قاد حملة إيطاليا اللامعة عام ١٧٩٦؟", a_fr: "Le général Napoléon Bonaparte.", a_ar: "الجنرال نابليون بونابرت."},
+    {q_fr: "39. Quel traité a mis fin à la guerre avec l’Autriche ?", q_ar: "٣٩. ما المعاهدة التي أنهت الحرب مع النمسا؟", a_fr: "Le traité de Campo-Formio.", a_ar: "معاهدة كامبوفورميو."},
+    {q_fr: "40. Quel était le but de l’expédition d’Égypte ?", q_ar: "٤٠. ما هو هدف حملة مصر؟", a_fr: "Couper la route des Indes aux Anglais.", a_ar: "قطع طريق الهند على الإنجليز."},
+    {q_fr: "41. Où la flotte française a-t-elle été détruite en Égypte ?", q_ar: "٤١. أين دُمر الأسطول الفرنسي في مصر؟", a_fr: "À Aboukir.", a_ar: "في معركة أبي قير البحرية."},
+    {q_fr: "42. Pourquoi Bonaparte est-il revenu brusquement en France ?", q_ar: "٤٢. لماذا عاد بونابرت فجأة إلى فرنسا؟", a_fr: "Parce que la situation en Europe était critique et le régime menacé.", a_ar: "لأن الوضع في أوروبا كان حرجاً والنظام كان مهدداً."},
+    {q_fr: "43. Comment le peuple a-t-il accueilli Bonaparte à son retour ?", q_ar: "٤٣. كيف استقبل الشعب بونابرت عند عودته؟", a_fr: "Comme un sauveur et un vainqueur.", a_ar: "كمنقذ ومنتصر."},
+    {q_fr: "44. Quel événement met fin au Directoire ?", q_ar: "٤٤. ما الحدث الذي أنهى الدايركتوار؟", a_fr: "Le coup d’État du 18 Brumaire.", a_ar: "انقلاب ١٨ برومير."},
+    {q_fr: "45. Qu’est-ce que le Consulat ?", q_ar: "٤٥. ما هو نظام القنصلية؟", a_fr: "Le régime qui succède au Directoire avec Bonaparte comme Premier Consul.", a_ar: "النظام الذي تلى الدايركتوار مع بونابرت كقنصل أول."},
+    {q_fr: "46. Citez un aspect de la complexité du XIXᵉ siècle.", q_ar: "٤٦. اذكر جانباً من تعقيد القرن التاسع عشر.", a_fr: "La succession rapide de nombreux régimes politiques.", a_ar: "التتابع السريع للعديد من الأنظمة السياسية."},
+    {q_fr: "47. Quel mouvement littéraire valorise les sentiments ?", q_ar: "٤٧. ما الحركة الأدبية التي تعلي من شأن المشاعر؟", a_fr: "Le Romantisme.", a_ar: "الرومانسية."},
+    {q_fr: "48. Quel mouvement cherche à décrire la réalité telle qu'elle est ?", q_ar: "٤٨. ما الحركة التي تسعى لوصف الواقع كما هو؟", a_fr: "Le Réalisme.", a_ar: "الواقعية."},
+    {q_fr: "49. Qui a succédé à Louis XVIII en 1824 ?", q_ar: "٤٩. من خلف لويس الثامن عشر عام ١٨٢٤؟", a_fr: "Charles X.", a_ar: "شارل العاشر."},
+    {q_fr: "50. Quel roi est monté sur le trône après la Révolution de 1830 ?", q_ar: "٥٠. أي ملك اعتلى العرش بعد ثورة ١٨٣٠؟", a_fr: "Louis-Philippe.", a_ar: "لويس فيليب."}
+];
+// --- منطق التشغيل الموحد ---
+
+function showPage(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    if(id === 'qcm-page') initQcm();
+    if(id === 'essay-page') initEssay();
+    window.scrollTo(0,0);
+}
+
+function viewFile(file) {
+    const f = document.getElementById('pdfFrame');
+    f.classList.remove('hidden');
+    f.src = file;
+}
+
+let qIdx = 0, qScore = 0;
+function initQcm() { qIdx = 0; qScore = 0; document.getElementById('qcmResult').classList.add('hidden'); document.getElementById('qcmBody').classList.remove('hidden'); showQcm(); }
+function showQcm() {
+    if(qIdx >= qcmData.length) {
+        document.getElementById('qcmBody').classList.add('hidden');
+        document.getElementById('qcmResult').classList.remove('hidden');
+        document.getElementById('finalScoreDisplay').innerText = `${qScore} / ${qcmData.length}`;
+        return;
+    }
+    const q = qcmData[qIdx];
+    document.getElementById('qcmProgress').innerText = `Question ${qIdx+1}/${qcmData.length}`;
+    document.getElementById('qcmText').innerText = q.q;
+    document.getElementById('qcmTrans').innerText = q.t;
+    document.getElementById('qcmTrans').classList.add('hidden');
+    const box = document.getElementById('qcmOptions');
+    box.innerHTML = '';
+    q.a.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full p-4 text-left rounded-xl bg-white/5 border border-white/10 hover:bg-indigo-600 transition font-bold";
+        btn.innerText = opt;
+        btn.onclick = () => {
+            if(i === q.c) { qScore++; btn.classList.add('correct'); } else { btn.classList.add('wrong'); }
+            document.getElementById('liveScore').innerText = `Score: ${qScore}`;
+            setTimeout(() => { qIdx++; showQcm(); }, 800);
+        };
+        box.appendChild(btn);
+    });
+}
+function toggleQcmTrans() { document.getElementById('qcmTrans').classList.toggle('hidden'); }
+
+let eIdx = 0;
+function initEssay() { eIdx = 0; showEssay(); }
+function showEssay() {
+    const d = essayData[eIdx];
+    document.getElementById('essayProgress').innerText = `Question ${eIdx+1} / ${essayData.length}`;
+    document.getElementById('essayQFr').innerText = d.q_fr;
+    document.getElementById('essayQAr').innerText = d.q_ar;
+    document.getElementById('essayAFr').innerText = d.a_fr;
+    document.getElementById('essayAAr').innerText = d.a_ar;
+    document.getElementById('essayQAr').classList.add('hidden');
+    document.getElementById('essayAAr').classList.add('hidden');
+    document.getElementById('essayAnsBox').classList.add('hidden');
+}
+function toggleTrans() { document.getElementById('essayQAr').classList.toggle('hidden'); }
+function toggleEssayAns() { document.getElementById('essayAnsBox').classList.toggle('hidden'); }
+function toggleAnsTrans() { document.getElementById('essayAAr').classList.toggle('hidden'); }
+function moveEssay(dir) {
+    if(dir === 1 && eIdx < essayData.length - 1) { eIdx++; showEssay(); }
+    if(dir === -1 && eIdx > 0) { eIdx--; showEssay(); }
+}
+</script>
+</body>
+</html>
